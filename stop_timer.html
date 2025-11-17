@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1 id="myh1"></h1>
+    <button onclick="startnow()">Start</button>
+    <button onclick="pausenow()">Pause</button>
+    <button onclick="resetnow()">Reset</button>
+    
+    <script>
+        var sec = 0, mins = 0, hrs = 0;
+        var timer;
+
+        function startTimer() {
+            sec++;
+            if (sec == 60) {
+                mins++;
+                sec = 0;
+            }
+            if (mins == 60) {
+                hrs++;
+                mins = 0;
+                sec = 0;
+            }
+            document.getElementById("myh1").innerHTML = 
+            `${hrs.toString().padStart(2, '0')} : ${mins.toString().padStart(2, '0')} : ${sec.toString().padStart(2, '0')}`;
+        }
+
+        function startnow() {
+            timer = setInterval(startTimer, 1000);
+        }
+
+        function pausenow() {
+            clearInterval(timer);
+        }
+
+        function resetnow() {
+            sec = 0;
+            mins = 0;
+            hrs = 0;
+        }
+    </script>
+</body>
+</html>
